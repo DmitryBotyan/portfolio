@@ -37,7 +37,9 @@ function PostView({ post }: { post: BlogPostType }) {
   const headings = post.body
     .map((b, i) => (b.type === 'h2' ? { text: b.text, id: headingId(i) } : null))
     .filter((x): x is { text: string; id: string } => x !== null)
-  const related = getPosts(lang).filter((p) => p.slug !== post.slug).slice(0, 2)
+  const related = post.related
+    ? post.related.map(slug => getPost(lang, slug)).filter(p => p !== undefined)
+    : getPosts(lang).filter(p => p.slug !== post.slug).slice(0, 2)
 
   useEffect(() => {
     const ids = post.body
@@ -119,7 +121,7 @@ function PostView({ post }: { post: BlogPostType }) {
 
           <div className="grid lg:grid-cols-[minmax(0,1fr)_240px] gap-10 xl:gap-16 max-w-5xl">
 
-            <article className="min-w-0">
+            <article className="min-w-0 [overflow-wrap:anywhere]">
               {/* Header */}
               <header className="mb-10 pb-8 border-b-2 border-border">
                 <div className="flex flex-wrap items-center gap-2 mb-5">
@@ -176,6 +178,9 @@ function PostView({ post }: { post: BlogPostType }) {
                   return (
                     <p key={i} className="font-sans text-[15px] md:text-base leading-relaxed text-foreground/90">
                       {block.text}
+                      {block.link && (
+                        <> <a href={block.link.href} className="underline underline-offset-4 hover:text-accent">{block.link.label}</a>.</>
+                      )}
                     </p>
                   )
                 })}
