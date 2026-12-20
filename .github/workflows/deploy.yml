@@ -46,7 +46,10 @@ jobs:
 
       - name: Deploy static files
         run: |
-          rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT" \
+          # Upload hashed assets before any HTML references them.
+          rsync -az -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT" \
+            dist/assets/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/botyan/dist/assets/"
+          rsync -az --delete-delay -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT" \
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/botyan/dist/"
 
       - name: Deploy API
