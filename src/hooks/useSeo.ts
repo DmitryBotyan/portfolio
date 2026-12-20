@@ -39,6 +39,11 @@ const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, 
 export function useSeo({ title, description, image, canonical, keywords, ogType = 'website', robots, jsonLd }: SeoOptions) {
   useEffect(() => {
     const prevTitle = document.title
+    const originalMeta = Array.from(document.head.querySelectorAll<HTMLMetaElement>(
+      'meta[property^="og:"], meta[name^="twitter:"], meta[name="description"], meta[name="keywords"], meta[name="robots"]'
+    ), tag => ({ tag, content: tag.content }))
+    const link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    const prevCanonical = link?.href
     document.title = title
 
     upsertMeta('meta[name="description"]', 'name', 'description', description)
@@ -73,6 +78,8 @@ export function useSeo({ title, description, image, canonical, keywords, ogType 
 
     return () => {
       document.title = prevTitle
+      for (const { tag, content } of originalMeta) tag.content = content
+      if (link && prevCanonical) link.href = prevCanonical
       if (script) script.remove()
     }
   }, [title, description, image, canonical, keywords, ogType, robots, jsonLd])

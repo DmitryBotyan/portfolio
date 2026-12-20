@@ -6,7 +6,8 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { blogPosts, SITE_URL } from '../src/blog'
+import { render } from '../dist-ssr/render.js'
+import { blogPosts, getPosts, SITE_URL } from '../src/blog'
 import { projectsDetails } from '../src/projects'
 import { content } from '../src/content'
 import { getAllServices } from '../src/services-data'
@@ -114,7 +115,15 @@ function buildHtml(r: Replacements): string {
     )
   }
 
-  return html
+  return withContent(html, new URL(r.canonical).pathname)
+}
+
+function withContent(html: string, path: string) {
+  const placeholder = '<div id="root"></div>'
+  if (!html.includes(placeholder)) throw new Error('Missing root element in index.html')
+  const body = render(path)
+  if (body.match(/<h1[ >]/g)?.length !== 1) throw new Error(`Expected one h1 on ${path}`)
+  return html.replace(placeholder, () => `<div id="root" data-route="${escAttr(path)}">${body}</div>`)
 }
 
 function writeRoute(routePath: string, html: string) {
@@ -134,64 +143,23 @@ let count = 0
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     '@id': `${SITE_URL}/#faq`,
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Сколько времени занимает разработка сайта?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Зависит от задачи. Лендинг делаю за 1-2 недели. Полноценное приложение от месяца и больше. В начале всегда говорю реальные сроки, не занижаю.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Работаете с дизайном или только с кодом?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Могу взять готовый дизайн из Figma или придумать сам. Понимаю как должно выглядеть, так что просто вёрстки не будет.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Как вы берёте оплату?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Обычно 50% в начале, 50% по итогу. Для длинных проектов помесячно. Работаю официально, договор оформляю.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Как вы общаетесь в процессе работы?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Через Telegram или почту. Раз в несколько дней пишу что сделано, показываю промежуточный результат. Не пропадаю.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Что происходит после сдачи проекта?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'После сдачи есть период поддержки. Если что-то всплывёт, пофикшу. Могу помочь с хостингом и документацией.',
-        },
-      },
-    ],
+    mainEntity: content.ru.faq.items.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
   }
-  // Не пересоздаём весь head, просто добавляем JSON-LD в существующий dist/index.html.
-  const homeHtmlPath = join(DIST, 'index.html')
-  let homeHtml = readFileSync(homeHtmlPath, 'utf8')
   const scriptTag = `<script id="page-jsonld" type="application/ld+json">${JSON.stringify(homeFaq)}</script>\n  </head>`
-  homeHtml = homeHtml.replace('</head>', scriptTag)
-  writeFileSync(homeHtmlPath, homeHtml, 'utf8')
+  const home = TEMPLATE.replace('</head>', () => scriptTag)
+  writeFileSync(join(DIST, 'index.html'), withContent(home, '/'), 'utf8')
   count++
 }
 
 // ── /blog index ──────────────────────────────
 {
-  const posts = blogPosts.ru
-  const title = 'Блог о разработке сайтов и ботов | Дмитрий Ботян'
-  const description =
-    'Статьи о ценах, технологиях и продвижении сайтов в 2026 году. Опыт из реальных проектов: лендинги, магазины, Telegram-боты, интеграции, SEO и Core Web Vitals.'
+  const posts = getPosts('ru')
+  const title = `${content.ru.blog.indexTitle} | Дмитрий Ботян`
+  const description = content.ru.blog.indexSubheading
   const canonical = `${SITE_URL}/blog`
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -495,4 +463,4 @@ if (!existsSync(join(DIST, '404.html'))) {
   count++
 }
 
-console.log(`✓ prerendered ${count} routes`)
+console.log(`Prerendered ${count} routes`)

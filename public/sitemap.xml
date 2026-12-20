@@ -19,6 +19,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://botyan.dev/blog/zayavki-iz-telegram-v-yandeks-metrike</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://botyan.dev/blog/ii-bot-po-baze-znanij-kompanii</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://botyan.dev/blog/seo-filtrov-internet-magazina</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://botyan.dev/blog/kak-povysit-konversiyu-sajta</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
