@@ -31,6 +31,7 @@ interface Replacements {
   keywords?: string
   jsonLd?: object | object[]
   robots?: string
+  image?: string
 }
 
 function buildHtml(r: Replacements): string {
@@ -96,12 +97,20 @@ function buildHtml(r: Replacements): string {
     `<meta name="twitter:description" content="${escAttr(r.description)}" />`
   )
 
+  if (r.image) {
+    const url = escAttr(r.image)
+    html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g,
+      (_, prefix) => prefix + url + '"')
+    html = html.replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*"/g,
+      (_, prefix) => prefix + escAttr(r.title) + '"')
+  }
+
   // Append JSON-LD as additional <script> in <head>, just before </head>
   if (r.jsonLd) {
     const json = JSON.stringify(r.jsonLd)
     html = html.replace(
       '</head>',
-      `<script type="application/ld+json">${json}</script>\n  </head>`
+      `<script id="page-jsonld" type="application/ld+json">${json}</script>\n  </head>`
     )
   }
 
@@ -171,7 +180,7 @@ let count = 0
   // Не пересоздаём весь head, просто добавляем JSON-LD в существующий dist/index.html.
   const homeHtmlPath = join(DIST, 'index.html')
   let homeHtml = readFileSync(homeHtmlPath, 'utf8')
-  const scriptTag = `<script type="application/ld+json">${JSON.stringify(homeFaq)}</script>\n  </head>`
+  const scriptTag = `<script id="page-jsonld" type="application/ld+json">${JSON.stringify(homeFaq)}</script>\n  </head>`
   homeHtml = homeHtml.replace('</head>', scriptTag)
   writeFileSync(homeHtmlPath, homeHtml, 'utf8')
   count++
@@ -275,6 +284,7 @@ for (const item of projectItems) {
   const detail = projectsDetails.ru[item.slug]
   if (!detail) continue
   const canonical = `${SITE_URL}/projects/${detail.slug}`
+  const image = detail.shareImage && new URL(detail.shareImage, SITE_URL).href
   const title = `${detail.metaTitle} | Дмитрий Ботян`
   const jsonLd = [
     {
@@ -284,6 +294,7 @@ for (const item of projectItems) {
       headline: detail.h1,
       description: detail.metaDescription,
       url: canonical,
+      image,
       inLanguage: 'ru-RU',
       author: [
         { '@type': 'Person', name: 'Дмитрий Ботян', url: SITE_URL },
@@ -323,6 +334,7 @@ for (const item of projectItems) {
       title,
       description: detail.metaDescription,
       canonical,
+      image,
       ogType: 'article',
       keywords: detail.keywords,
       jsonLd,

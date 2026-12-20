@@ -153,7 +153,7 @@ const ru: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['lomtik-wallet', 'botyan-tg-bot', 'opengrok-bot'],
+    relatedProjects: ['legal-intake-bot', 'legal-case-assistant', 'lomtik-wallet', 'botyan-tg-bot', 'opengrok-bot'],
     faq: [
       {
         q: 'Сколько времени делается Telegram-бот?',
@@ -292,7 +292,7 @@ const ru: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['aurum-legal', 'medequip', 'zotova-portfolio'],
+    relatedProjects: ['zotova-portfolio', 'ramki-magazine', 'dreamyvoice'],
     faq: [
       {
         q: 'Сколько времени занимает разработка сайта под ключ?',
@@ -433,7 +433,7 @@ const ru: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['aurum-legal', 'medequip', 'ramki-magazine'],
+    relatedProjects: ['ramki-magazine'],
     faq: [
       {
         q: 'Чем корпоративный сайт отличается от лендинга?',
@@ -575,7 +575,7 @@ const ru: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['medequip'],
+    relatedProjects: [],
     faq: [
       {
         q: 'Сколько времени делается интернет-магазин?',
@@ -1001,7 +1001,7 @@ const en: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['lomtik-wallet', 'botyan-tg-bot', 'opengrok-bot'],
+    relatedProjects: ['legal-intake-bot', 'legal-case-assistant', 'lomtik-wallet', 'botyan-tg-bot', 'opengrok-bot'],
     faq: [
       {
         q: 'How long does it take to build a Telegram bot?',
@@ -1140,7 +1140,7 @@ const en: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['aurum-legal', 'medequip', 'zotova-portfolio'],
+    relatedProjects: ['zotova-portfolio', 'ramki-magazine', 'dreamyvoice'],
     faq: [
       {
         q: 'How long does turnkey website development take?',
@@ -1281,7 +1281,7 @@ const en: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['aurum-legal', 'medequip', 'ramki-magazine'],
+    relatedProjects: ['ramki-magazine'],
     faq: [
       {
         q: 'How is a corporate site different from a landing page?',
@@ -1423,7 +1423,7 @@ const en: Record<string, ServiceDetail> = {
         },
       ],
     },
-    relatedProjects: ['medequip'],
+    relatedProjects: [],
     faq: [
       {
         q: 'How long does it take to build an online store?',

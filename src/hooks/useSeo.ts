@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 interface SeoOptions {
   title: string
   description: string
+  image?: string
   canonical?: string
   keywords?: string
   ogType?: 'website' | 'article'
@@ -35,7 +36,7 @@ const JSONLD_ID = 'page-jsonld'
 
 const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
-export function useSeo({ title, description, canonical, keywords, ogType = 'website', robots, jsonLd }: SeoOptions) {
+export function useSeo({ title, description, image, canonical, keywords, ogType = 'website', robots, jsonLd }: SeoOptions) {
   useEffect(() => {
     const prevTitle = document.title
     document.title = title
@@ -48,12 +49,19 @@ export function useSeo({ title, description, canonical, keywords, ogType = 'webs
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title)
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
 
+    const cover = image ?? new URL('/og-image.png', location.origin).href
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', cover)
+    upsertMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', title)
+    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', cover)
+    upsertMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', title)
+
     if (keywords) upsertMeta('meta[name="keywords"]', 'name', 'keywords', keywords)
     if (canonical) {
       upsertLinkCanonical(canonical)
       upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonical)
     }
 
+    document.getElementById(JSONLD_ID)?.remove()
     let script: HTMLScriptElement | null = null
     if (jsonLd) {
       script = document.createElement('script')
@@ -67,5 +75,5 @@ export function useSeo({ title, description, canonical, keywords, ogType = 'webs
       document.title = prevTitle
       if (script) script.remove()
     }
-  }, [title, description, canonical, keywords, ogType, jsonLd])
+  }, [title, description, image, canonical, keywords, ogType, robots, jsonLd])
 }

@@ -15,7 +15,7 @@ export function ProjectPage() {
   const { slug } = useParams<{ slug: string }>()
   const { lang, t } = useApp()
   const detail = slug ? getProjectDetail(lang, slug) : undefined
-  const project = slug ? t.projects.items.find((p: any) => p.slug === slug) : undefined
+  const project = slug ? t.projects.items.find((p) => p.slug === slug) : undefined
 
   useEffect(() => { window.scrollTo({ top: 0 }) }, [slug])
 
@@ -25,8 +25,8 @@ export function ProjectPage() {
     <ProjectView
       key={slug}
       detail={detail}
-      project={project as any}
-      allProjects={t.projects.items as any}
+      project={project}
+      allProjects={t.projects.items}
     />
   )
 }
@@ -37,6 +37,7 @@ interface ProjectMin {
   stack: string[]
   live: string
   images: string[]
+  imageAlts?: string[]
   description?: string
 }
 
@@ -78,7 +79,7 @@ function ProjectView({
           ctaContact: 'Связаться',
           prev: 'Предыдущее',
           next: 'Следующее',
-          screen: 'Скриншот',
+          screen: project.imageAlts ? 'Демонстрация' : 'Скриншот',
         }
       : {
           home: 'Home',
@@ -100,7 +101,7 @@ function ProjectView({
           ctaContact: 'Get in touch',
           prev: 'Previous',
           next: 'Next',
-          screen: 'Screenshot',
+          screen: project.imageAlts ? 'Demo' : 'Screenshot',
         }
 
   useSeo({
@@ -109,6 +110,7 @@ function ProjectView({
     canonical,
     keywords: detail.keywords,
     ogType: 'article',
+    image: detail.shareImage && new URL(detail.shareImage, SITE_URL).href,
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -117,7 +119,7 @@ function ProjectView({
         headline: detail.h1,
         description: detail.metaDescription,
         url: canonical,
-        image: project.images[0],
+        image: new URL(project.images[0], SITE_URL).href,
         inLanguage: lang === 'ru' ? 'ru-RU' : 'en-US',
         author: [
           { '@type': 'Person', name: authorName, url: SITE_URL },
@@ -137,7 +139,7 @@ function ProjectView({
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: labels.home, item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: labels.projects, item: `${SITE_URL}/projects` },
+          { '@type': 'ListItem', position: 2, name: labels.projects, item: `${SITE_URL}/#projects` },
           { '@type': 'ListItem', position: 3, name: detail.h1, item: canonical },
         ],
       },
@@ -188,7 +190,7 @@ function ProjectView({
                 </span>
               </div>
 
-              <h1 className="font-head text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.05] mb-4">
+              <h1 className="font-head [overflow-wrap:anywhere] text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-[1.05] mb-4">
                 {detail.h1}
               </h1>
               <p className="font-sans text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
@@ -198,31 +200,39 @@ function ProjectView({
 
             {/* Image gallery */}
             <section aria-label={labels.screen} className="mb-12">
-              <div className="relative inline-block border-2 border-border shadow-[4px_4px_0px_0px_var(--border)] overflow-hidden bg-muted max-w-full">
-                <img
-                  src={project.images[imgIndex]}
-                  alt={`${detail.h1} - ${labels.screen} ${imgIndex + 1}`}
-                  loading="lazy"
-                  decoding="async"
-                  className="block max-w-full max-h-[78vh] w-auto h-auto"
-                />
+              <div className="relative inline-block pb-16 lg:pb-0 border-2 border-border shadow-[4px_4px_0px_0px_var(--border)] overflow-hidden bg-muted max-w-full">
+                <a
+                  href={project.images[imgIndex]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block cursor-zoom-in"
+                  title={lang === 'ru' ? 'Открыть в полном размере' : 'Open full size'}
+                >
+                  <img
+                    src={project.images[imgIndex]}
+                    alt={project.imageAlts?.[imgIndex] ?? `${detail.h1} - ${labels.screen} ${imgIndex + 1}`}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block max-w-full max-h-[78vh] w-auto h-auto"
+                  />
+                </a>
                 {project.images.length > 1 && (
                   <>
                     <button
                       onClick={() => showImage(imgIndex - 1)}
                       aria-label={labels.prev}
-                      className="absolute top-1/2 left-3 -translate-y-1/2 w-10 h-10 border-2 border-border bg-background flex items-center justify-center shadow-[2px_2px_0px_0px_var(--border)] hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
+                      className="absolute bottom-3 lg:bottom-auto lg:top-1/2 left-3 lg:-translate-y-1/2 w-11 h-11 border-2 border-border bg-background flex items-center justify-center shadow-[2px_2px_0px_0px_var(--border)] hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
                     >
                       <ChevronLeft size={18} />
                     </button>
                     <button
                       onClick={() => showImage(imgIndex + 1)}
                       aria-label={labels.next}
-                      className="absolute top-1/2 right-3 -translate-y-1/2 w-10 h-10 border-2 border-border bg-background flex items-center justify-center shadow-[2px_2px_0px_0px_var(--border)] hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
+                      className="absolute bottom-3 lg:bottom-auto lg:top-1/2 right-3 lg:-translate-y-1/2 w-11 h-11 border-2 border-border bg-background flex items-center justify-center shadow-[2px_2px_0px_0px_var(--border)] hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors"
                     >
                       <ChevronRight size={18} />
                     </button>
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 font-head text-[10px] font-bold uppercase tracking-widest bg-foreground text-background px-2 py-1 border-2 border-border">
+                    <div className="absolute bottom-5 lg:bottom-3 left-1/2 -translate-x-1/2 font-head text-[10px] font-bold uppercase tracking-widest bg-foreground text-background px-2 py-1 border-2 border-border">
                       {imgIndex + 1} / {project.images.length}
                     </div>
                   </>
@@ -235,8 +245,9 @@ function ProjectView({
                     <button
                       key={i}
                       onClick={() => showImage(i)}
-                      aria-label={`${labels.screen} ${i + 1}`}
-                      className={`w-20 h-14 border-2 border-border overflow-hidden bg-muted flex items-center justify-center transition-all ${
+                      aria-label={project.imageAlts?.[i] ?? `${labels.screen} ${i + 1}`}
+                      aria-pressed={i === imgIndex}
+                      className={`w-16 sm:w-20 h-14 border-2 border-border overflow-hidden bg-muted flex items-center justify-center transition-all ${
                         i === imgIndex ? 'shadow-[3px_3px_0px_0px_var(--accent)]' : 'opacity-60 hover:opacity-100'
                       }`}
                     >
@@ -281,7 +292,7 @@ function ProjectView({
                             <span>{co.name}</span>
                           )}
                           {co.role && (
-                            <span className="text-muted-foreground text-xs">— {co.role}</span>
+                            <span className="text-muted-foreground text-xs">({co.role})</span>
                           )}
                         </span>
                       ))}

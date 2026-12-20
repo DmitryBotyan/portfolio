@@ -19,6 +19,7 @@ export interface ProjectDetail {
   slug: string
   // SEO
   metaTitle: string
+  shareImage?: string
   metaDescription: string
   keywords: string
   // Hero
@@ -38,6 +39,125 @@ export interface ProjectDetail {
 }
 
 const en: Record<string, ProjectDetail> = {
+  'legal-intake-bot': {
+    slug: 'legal-intake-bot',
+    shareImage: '/og/legal-intake-bot-en.jpg',
+    year: '2026',
+    metaTitle: 'Telegram intake bot for a legal practice',
+    metaDescription: 'A Telegram bot that collects a client’s account of a dispute, asks follow-up questions and transfers the summary and documents to a dedicated case group.',
+    keywords: 'legal intake bot, Telegram development, client intake automation, consumer disputes, document collection',
+    h1: 'How a lawyer receives an enquiry with the documents attached',
+    tagline: 'A client can start with a voice note. By the first call, the lawyer has the story, the amounts and the supporting files.',
+    category: 'Telegram bot',
+    client: 'Private legal practice',
+    industry: 'Consumer disputes',
+    role: ['Conversation design', 'Python development', 'Telegram integration', 'Case handoff'],
+    intro: [
+      '“I paid for a kitchen, but it was never installed. What can I do?” The lawyer still needs to know when the work was due, how much the client paid and whether the contractor replied to a complaint.',
+      'I built a Telegram bot that collects these details and sends them to the lawyer with the supporting files. The gallery uses a fictional example and translated interface text.',
+    ],
+    sections: [
+      {
+        heading: 'Following up on the first message',
+        paragraphs: [
+          'The bot explains who will receive the enquiry and how the materials will be processed. Once the client agrees, they can type their story or send a voice note.',
+          'The bot identifies the type of dispute and checks what the client has already covered. If it has the amount and date, it can move on to the complaint and the outcome the client wants. A flight delay calls for a different set of questions.',
+        ],
+      },
+      {
+        heading: 'What the lawyer sees',
+        paragraphs: [
+          'In the example, the client paid RUB 180,000 and wants a refund. The lawyer sees the payment, the installation deadline, the complaint history and a list of attachments alongside the original account.',
+          'When there is enough information for an estimate, the bot shows a breakdown for the lawyer to review.',
+        ],
+      },
+      {
+        heading: 'Opening a case group',
+        paragraphs: [
+          'When the lawyer selects “Take case”, a connected Telegram account creates a dedicated group. The intake summary and files move into the group, where a second bot helps the team manage the case.',
+          'If a file transfer fails, the lawyer can see which documents were affected and retry.',
+        ],
+      },
+    ],
+    results: [
+      'The lawyer gets the request, contact details and document list in one message.',
+      'The contract and receipt move into the case group without the client resending them.',
+    ],
+    faq: [
+      {
+        q: 'Can clients tell the whole story by voice?',
+        a: 'Yes. The bot transcribes the recording and asks for any missing details.',
+      },
+      {
+        q: 'What if the client cannot remember a date?',
+        a: 'The client can skip the question. The lawyer can check the date against the contract.',
+      },
+      {
+        q: 'Who decides whether to take a case?',
+        a: 'The lawyer reviews the enquiry and decides whether to open a case group.',
+      },
+    ],
+  },
+  'legal-case-assistant': {
+    slug: 'legal-case-assistant',
+    shareImage: '/og/legal-case-assistant-en.jpg',
+    year: '2026',
+    metaTitle: 'A Telegram AI assistant for court cases',
+    metaDescription: 'A Telegram assistant that turns hearing notes into a plan for review, tracks assignments and deadlines, and drafts editable Word documents for a legal team.',
+    keywords: 'legal AI assistant, Telegram bot, hearing transcription, task reminders, document drafting, case management',
+    h1: 'Turning hearing notes into tasks for a legal team',
+    tagline: 'A lawyer dictates a hearing update in Telegram, checks dates and assignments, then approves the plan.',
+    category: 'Telegram AI assistant',
+    client: 'Private legal practice',
+    industry: 'Litigation',
+    role: ['Application architecture', 'Python development', 'Speech recognition and OCR', 'Language model integration', 'Server deployment'],
+    intro: [
+      'After a hearing, the lawyer has a recording on their phone. The team needs to know when to return to court, who will check the figures and which documents to prepare.',
+      'I built an assistant that works alongside the case files and messages in Telegram. The gallery follows the fictional kitchen installation dispute from the intake bot. The interface text is translated for this case study.',
+    ],
+    sections: [
+      {
+        heading: 'Reviewing the hearing summary',
+        paragraphs: [
+          'A lawyer can send the entire recording or a short voice note. In this example, the court moved the hearing to 21 January. Anna needs to check the figures before then.',
+          'The lawyer replies to the proposed plan to move Anna’s deadline to 14 January at 16:00. The hearing date stays the same. Only after confirmation does the bot update the case summary and assign the task.',
+        ],
+      },
+      {
+        heading: 'Working with the documents',
+        paragraphs: [
+          'Each topic has its own messages and case files. The assistant reads PDFs, recognises text in photos and flags dates for the lawyer to verify.',
+          'The team can provide a document template. The assistant returns an editable Word draft and sends a separate message about missing information.',
+        ],
+      },
+      {
+        heading: 'Keeping the group readable',
+        paragraphs: [
+          'A reaction acknowledges an ordinary upload. Documents that call for action trigger a short notice. The team can request a case summary and expand it in place.',
+          'Lawyers can also assign work directly by text or voice. The bot reminds the assignee, reports completion in the group and mentions the person who assigned the task if it becomes overdue.',
+        ],
+      },
+    ],
+    results: [
+      'The lawyer reviews dates and assignments in a single message.',
+      'Each task has an owner and a deadline. The team can mark it complete in the case group.',
+      'The lawyer receives an editable Word draft to review.',
+    ],
+    faq: [
+      {
+        q: 'Does the bot need the full hearing recording?',
+        a: 'A short voice note is enough. The bot also accepts audio and video recordings.',
+      },
+      {
+        q: 'What if the assistant gets a date wrong?',
+        a: 'The author can reply with a correction and review the revised plan. Cancelling leaves the transcript in the topic.',
+      },
+      {
+        q: 'When does the bot send reminders?',
+        a: 'It checks for the 24-hour and one-hour reminders and observes quiet hours. A task becomes overdue after the specified minute ends.',
+      },
+    ],
+  },
   'lomtik-wallet': {
     slug: 'lomtik-wallet',
     metaTitle: 'Lomtik Wallet: a payment wallet in a Telegram Mini App | Case study',
@@ -241,54 +361,6 @@ const en: Record<string, ProjectDetail> = {
       { q: 'Can a similar AI integration be built into my website or bot?', a: 'Yes, this is a common service. AI assistant on a site or in a bot costs from 30 to 120 thousand rubles depending on scenario. See the AI integrations article in the blog.' },
     ],
   },
-  'aurum-legal': {
-    slug: 'aurum-legal',
-    metaTitle: 'Aurum: ready Next.js 16 template for a law firm website',
-    metaDescription:
-      'Ready website template for a law firm on Next.js 16, shadcn/ui and Tailwind v4. Dark black-and-gold theme, 8 pages, animated counters. Adapt to your brand in 2-3 weeks.',
-    keywords: 'law firm website template, next.js law firm template, lawyer website template, shadcn law template, dark theme legal website, attorney website template',
-    h1: 'Aurum: ready website template for a law firm',
-    tagline: 'Next.js 16 + shadcn/ui template with a dark black-and-gold theme. I adapt it to the client brand in 2-3 weeks',
-    category: 'Ready template · Law firm',
-    year: '2026',
-    client: 'Own product (template for adaptation)',
-    industry: 'Legal services',
-    role: ['Design', 'Frontend', 'Architecture', 'Deploy'],
-    intro: [
-      'Aurum is a ready website template for a law firm, attorney office or solo lawyer. Built on Next.js 16 with App Router, Tailwind CSS v4 and shadcn/ui. Runs with Bun in a single command.',
-    ],
-    sections: [
-      {
-        heading: 'Design',
-        paragraphs: [
-          'A dark theme with a black-and-gold palette. The Playfair Display + Manrope font pair sets the right mood: solid, no flash. Cormorant Garamond is used for stat counters with old-style numerals.',
-        ],
-      },
-      {
-        heading: 'What is in the template',
-        paragraphs: [
-          '8 fully built pages: home, services catalog, single practice page, about, team, blog (list + article), contacts, custom 404. The home page has a full-height hero, animated stat counters (trigger on scroll), practice grid, advantages, process, team, testimonials, client quote and a contact form.',
-        ],
-        list: [
-          'Static site generation for top speed and SEO',
-          'Contact form ready to wire into any API or CRM',
-          'Mobile tested from 320px, team lawyers swipe horizontally',
-          'Gold grain on hero made via inline SVG filter, no external assets',
-        ],
-      },
-      {
-        heading: 'For whom',
-        paragraphs: [
-          'Suits law firms, attorney offices, tax consultants and solo lawyers. All texts and data are edited in two files: lib/site.ts and lib/content.ts.',
-        ],
-      },
-    ],
-    faq: [
-      { q: 'How fast can the template be adapted to my brand?', a: 'Adaptation takes 2-3 weeks: I replace texts, colors, typography accents, logo, contacts, integrate forms with your CRM. From 70 000 ₽ depending on customization scope.' },
-      { q: 'Can I see the template live?', a: 'Yes, demo at https://lawyer-site-gamma.vercel.app - full live site with all 8 pages.' },
-      { q: 'Is the template sold separately?', a: 'No, I adapt it myself for a specific client and hand over a working site. This guarantees correct setup and deploy.' },
-    ],
-  },
   'zotova-portfolio': {
     slug: 'zotova-portfolio',
     metaTitle: 'Anastasiia Zotova portfolio: React + Vite case study',
@@ -372,48 +444,6 @@ const en: Record<string, ProjectDetail> = {
     faq: [
       { q: 'Why Next.js and not WordPress?', a: 'WordPress would have struggled with custom data models and the inline player UX. Next.js gave full control over the data layer and a faster, more app-like experience.' },
       { q: 'How is the admin protected?', a: 'Role-based authentication: only invited editors can sign in, with separate permission scopes for editors and admins.' },
-    ],
-  },
-  'medequip': {
-    slug: 'medequip',
-    metaTitle: 'MedEquip: corporate site for a medical equipment supplier',
-    metaDescription:
-      'Corporate website for a medical equipment supplier: product catalog, segment-based solution pages, price request form. Available as a template for similar businesses.',
-    keywords: 'corporate website nextjs, medical equipment website, b2b website, product catalog nextjs, supplier website',
-    h1: 'Corporate site for a medical equipment supplier',
-    tagline: 'B2B corporate site with catalog and segment-based solutions',
-    category: 'Corporate website',
-    year: '2025',
-    client: 'MedEquip',
-    industry: 'Medical equipment',
-    role: ['Architecture', 'Frontend', 'Forms', 'Deploy'],
-    intro: [
-      'A corporate site for a medical equipment supplier. The audience is hospital procurement and clinic managers, so the site had to communicate expertise, ranges and certifications fast.',
-    ],
-    sections: [
-      {
-        heading: 'The brief',
-        paragraphs: [
-          'A site that lets a buyer find a product or solution for their segment in under a minute. Catalog with filters, dedicated solution pages by segment (clinics, labs, hospitals), and a price request form that does not scare people off.',
-        ],
-      },
-      {
-        heading: 'What was built',
-        paragraphs: [
-          'Next.js corporate site with a product catalog, segment-based landing pages and conversion-focused forms. Available as a template to other B2B suppliers in adjacent niches.',
-        ],
-        list: [
-          'Product catalog with filters',
-          'Solution pages by customer segment',
-          'Price request form with lead routing',
-          'Fast initial load and good SEO',
-          'Template ready for similar businesses',
-        ],
-      },
-    ],
-    faq: [
-      { q: 'Can this template be reused?', a: 'Yes, this is one of the templates I adapt for similar B2B suppliers. The visual style, content and integrations are configured for the new client, the core architecture stays.' },
-      { q: 'How is the lead form connected?', a: 'Forms route directly into the client CRM or email, with reCAPTCHA protection against spam.' },
     ],
   },
   'ramki-magazine': {
@@ -503,6 +533,125 @@ const en: Record<string, ProjectDetail> = {
 }
 
 const ru: Record<string, ProjectDetail> = {
+  'legal-intake-bot': {
+    slug: 'legal-intake-bot',
+    shareImage: '/og/legal-intake-bot.jpg',
+    year: '2026',
+    metaTitle: 'Telegram-бот для приёма заявок юристу',
+    metaDescription: 'Как я связал первичный опрос клиента в Telegram с работой юриста. Бот уточняет детали спора, собирает документы и передаёт заявку в группу по делу.',
+    keywords: 'Telegram-бот для юриста, приём заявок, автоматизация юридической практики, опрос клиента, защита прав потребителей',
+    h1: 'Как юрист получает заявку вместе с документами',
+    tagline: 'Клиент может начать с голосового сообщения. К первой беседе у юриста уже есть история спора, суммы и файлы.',
+    category: 'Telegram-бот',
+    client: 'Частная юридическая практика',
+    industry: 'Защита прав потребителей',
+    role: ['Проектирование диалога', 'Разработка на Python', 'Интеграция с Telegram', 'Передача заявок в рабочие группы'],
+    intro: [
+      '«Кухню оплатил, а её так и не установили. Что делать?» Из первого сообщения понятна проблема. Для разговора с клиентом юристу ещё нужны дата из договора, сумма оплаты и ответ исполнителя на претензию.',
+      'Я разработал бота, который собирает эти сведения в переписке и передаёт их юристу вместе с файлами. На иллюстрациях показан вымышленный пример.',
+    ],
+    sections: [
+      {
+        heading: 'Что бот уточняет у клиента',
+        paragraphs: [
+          'Сначала бот объясняет, кто получит заявку и как будут обрабатываться материалы. После согласия клиент описывает ситуацию текстом или голосом.',
+          'Бот выделяет факты из рассказа и подбирает вопросы по типу спора. Если клиент уже назвал сумму и дату, можно сразу уточнить, направлял ли он претензию и чего хочет добиться. Для спора с подрядчиком и для задержки рейса вопросы разные.',
+        ],
+      },
+      {
+        heading: 'Что видит юрист',
+        paragraphs: [
+          'В нашем примере клиент заплатил 180 000 рублей и хочет вернуть деньги. Юрист видит сумму оплаты, срок установки, сведения о претензии и список приложений. Рядом с краткой сводкой остаётся исходный рассказ клиента.',
+          'Если сведений достаточно для расчёта, бот показывает его отдельными строками. Оценку проверяет юрист.',
+        ],
+      },
+      {
+        heading: 'Как заявка становится делом',
+        paragraphs: [
+          'Когда юрист нажимает «Взять в работу», подключённый аккаунт Telegram создаёт отдельную группу. В ней появляются карточка, документы и второй бот, который помогает вести дело.',
+          'Если часть файлов перенести не удалось, юрист видит их названия и может повторить передачу.',
+        ],
+      },
+    ],
+    results: [
+      'В одном сообщении юрист видит запрос клиента, контакты и перечень документов.',
+      'Договор и чек переходят в рабочую группу. Клиенту не приходится присылать их повторно.',
+    ],
+    faq: [
+      {
+        q: 'Можно ли надиктовать всю историю голосом?',
+        a: 'Да. Бот расшифрует запись и уточнит сведения, которых не хватает для заявки.',
+      },
+      {
+        q: 'Что произойдёт, если клиент не помнит дату?',
+        a: 'Вопрос можно пропустить. Точную дату юрист сможет сверить с договором.',
+      },
+      {
+        q: 'Кто решает, брать ли дело?',
+        a: 'Решение принимает юрист после просмотра заявки. Группа создаётся по его команде.',
+      },
+    ],
+  },
+  'legal-case-assistant': {
+    slug: 'legal-case-assistant',
+    shareImage: '/og/legal-case-assistant.jpg',
+    year: '2026',
+    metaTitle: 'ИИ-ассистент в Telegram для ведения судебных дел',
+    metaDescription: 'Как команда юристов ведёт дело в Telegram. Ассистент разбирает записи заседаний, предлагает поручения, готовит черновики в Word и напоминает о сроках.',
+    keywords: 'ИИ-ассистент юриста, Telegram-бот, расшифровка судебных заседаний, контроль сроков, подготовка документов, задачи в Telegram',
+    h1: 'Как превратить запись заседания в задачи для команды',
+    tagline: 'Юрист диктует итоги в рабочую группу, проверяет дату и исполнителей, затем подтверждает план.',
+    category: 'ИИ-ассистент в Telegram',
+    client: 'Частная юридическая практика',
+    industry: 'Судебная работа',
+    role: ['Архитектура приложения', 'Разработка на Python', 'Распознавание речи и документов', 'Интеграция языковых моделей', 'Развёртывание на сервере'],
+    intro: [
+      'После заседания у юриста на телефоне остаётся запись разговора. Команде нужно знать, когда вернуться в суд, кто проверит расчёт и какие документы подготовить.',
+      'Я разработал ассистента, который работает в Telegram рядом с перепиской и файлами дела. В галерее продолжается вымышленная история клиента, который обратился через бота для приёма заявок.',
+    ],
+    sections: [
+      {
+        heading: 'Как команда проверяет итоги',
+        paragraphs: [
+          'В группу можно отправить запись целиком или коротко надиктовать результат. В нашем примере суд перенёс слушание на 21 января, а до него Анне нужно сверить расчёт.',
+          'Ассистент предлагает план. Юрист отвечает на сообщение с просьбой перенести задачу на 14 января к 16:00. Дата заседания остаётся прежней. Только после подтверждения бот обновляет карточку дела и назначает задачу.',
+        ],
+      },
+      {
+        heading: 'Что происходит с документами',
+        paragraphs: [
+          'У каждой темы своя переписка и свои материалы. Бот читает PDF, распознаёт текст на фотографиях, находит даты и показывает их юристу для проверки.',
+          'Команда может использовать собственный образец документа. Ассистент готовит черновик в Word, а замечания о недостающих сведениях присылает отдельно.',
+        ],
+      },
+      {
+        heading: 'Как сохранить порядок в группе',
+        paragraphs: [
+          'После загрузки обычного файла достаточно реакции бота. Если документ требует действий, появляется короткое уведомление. Команда открывает карточку дела по запросу и раскрывает подробности в том же сообщении.',
+          'Поручение можно дать и без заседания, текстом или голосом. Бот напоминает исполнителю о сроке, сообщает о выполнении в группе и отмечает автора задачи при просрочке.',
+        ],
+      },
+    ],
+    results: [
+      'Дату слушания и поручения команда сверяет по одному сообщению.',
+      'Для каждой задачи видны исполнитель и срок. Отметить выполнение можно в той же группе.',
+      'Юрист получает редактируемый файл Word для проверки.',
+    ],
+    faq: [
+      {
+        q: 'Нужна ли полная запись заседания?',
+        a: 'Достаточно голосового сообщения с итогами. Можно также отправить аудио или видео заседания.',
+      },
+      {
+        q: 'Что делать, если бот неверно распознал дату?',
+        a: 'Автор отвечает на предложенный план с уточнением и проверяет новую версию. Можно отменить план. Расшифровка останется в теме.',
+      },
+      {
+        q: 'Как работают напоминания?',
+        a: 'Бот напоминает о задаче за сутки и за час с учётом часов тишины. Если задача осталась открытой после указанной минуты, бот сообщает о просрочке.',
+      },
+    ],
+  },
   'lomtik-wallet': {
     slug: 'lomtik-wallet',
     metaTitle: 'Lomtik Wallet: платёжный кошелёк в Telegram Mini App | Кейс',
@@ -766,93 +915,6 @@ const ru: Record<string, ProjectDetail> = {
       },
     ],
   },
-  'aurum-legal': {
-    slug: 'aurum-legal',
-    metaTitle: 'Аурум: готовый шаблон сайта для юридической компании на Next.js 16',
-    metaDescription:
-      'Готовый шаблон сайта для юридической фирмы на Next.js 16, shadcn/ui и Tailwind v4. Тёмная чёрно-золотая тема, 8 страниц, анимированные счётчики. Адаптация под клиента от 70 000 ₽.',
-    keywords:
-      'шаблон сайта юридической компании, шаблон сайта юриста, шаблон сайта адвокатского бюро, готовый сайт для юристов, next.js шаблон юрист, сайт адвоката шаблон, шаблон сайта legal',
-    h1: 'Аурум: готовый шаблон сайта для юридической компании',
-    tagline:
-      'Шаблон на Next.js 16 и shadcn/ui с тёмной чёрно-золотой темой. Адаптирую под бренд клиента за 2-3 недели',
-    category: 'Готовый шаблон · Юридическая компания',
-    year: '2026',
-    client: 'Свой продукт (шаблон для адаптации)',
-    industry: 'Юридические услуги',
-    role: ['Дизайн', 'Frontend', 'Архитектура', 'Деплой'],
-    intro: [
-      'Аурум это профессиональный шаблон сайта для юридической компании, адвокатского бюро или частного юриста. Собран на Next.js 16 с App Router, Tailwind CSS v4 и shadcn/ui. Запускается через Bun за одну команду.',
-      'Если у вас юридический бизнес и нужен сайт быстро, имеет смысл адаптировать готовый шаблон вместо разработки с нуля. Меняю бренд, контент, контакты, подключаю формы к вашей CRM. Архитектура и логика уже отлажены.',
-    ],
-    sections: [
-      {
-        heading: 'Дизайн',
-        paragraphs: [
-          'Дизайн построен на тёмной теме с чёрно-золотой палитрой. Шрифтовая пара Playfair Display и Manrope задаёт нужный тон: солидно, без лишнего. Для числовых показателей подключён Cormorant Garamond с старинным начертанием цифр.',
-          'Тёмная тема с золотыми акцентами хорошо считывается аудиторией юридических услуг: солидность, премиальность, без визуального шума. Подойдёт для корпоративного сегмента и частной практики высокого уровня.',
-        ],
-      },
-      {
-        heading: 'Что входит в шаблон',
-        paragraphs: [
-          '8 полностью свёрстанных страниц закрывают весь основной функционал сайта юридической фирмы. Менять контент можно в двух конфигурационных файлах без правок самого кода.',
-        ],
-        list: [
-          'Главная: hero на всю высоту экрана с анимированными счётчиками (запускаются при скролле)',
-          'Каталог услуг и отдельная страница для каждой практики',
-          'О компании с блоком ключевых вех и команды',
-          'Команда: профили партнёров и юристов',
-          'Блог со списком статей и страницей отдельной статьи',
-          'Контакты с формой заявки',
-          'Кастомная страница 404',
-        ],
-      },
-      {
-        heading: 'Технические детали',
-        paragraphs: [
-          'Все страницы генерируются статически (SSG), что даёт высокую скорость загрузки и хорошие позиции в поисковой выдаче. Форма обратной связи готова к подключению к любому API или CRM. Мобильная версия протестирована от 320px, команда юристов на мобильных устройствах листается горизонтально. Золотое зерно на hero-секциях сделано через SVG-фильтр без внешних зависимостей.',
-        ],
-        list: [
-          'Next.js 16 с App Router, статическая генерация',
-          'TypeScript для надёжности и масштабирования',
-          'Tailwind CSS v4 с кастомной тёмной палитрой',
-          'shadcn/ui для базовых компонентов интерфейса',
-          'Bun как пакетный менеджер и раннер',
-          'Адаптив от 320px, оптимизация под мобильные',
-        ],
-      },
-      {
-        heading: 'Для кого подойдёт',
-        paragraphs: [
-          'Юридические компании и адвокатские бюро, налоговые консультанты, частные юристы высокого уровня. Все тексты и данные меняются в двух конфигурационных файлах: lib/site.ts и lib/content.ts.',
-          'Адаптация шаблона выходит в 1,5-2 раза дешевле и быстрее, чем разработка с нуля: 2-3 недели вместо 6-8 и от 70 тысяч рублей вместо 150-250. Получаете уровень решения как у крупных юридических компаний, но за бюджет малой и средней практики.',
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: 'Как быстро можно адаптировать шаблон под мой бренд?',
-        a: 'Адаптация занимает 2-3 недели. За это время меняю тексты, цветовую палитру, типографические акценты, логотип и контакты, подключаю формы к вашей CRM или почте, размещаю на вашем домене с SSL. Стоимость от 70 тысяч рублей в зависимости от объёма правок.',
-      },
-      {
-        q: 'Можно ли посмотреть шаблон вживую?',
-        a: 'Да, демо доступно по адресу https://lawyer-site-gamma.vercel.app. Это полноценный рабочий сайт со всеми 8 страницами и анимациями. Можно потыкать и понять, подходит ли стиль вашей практике.',
-      },
-      {
-        q: 'Шаблон продаётся отдельно?',
-        a: 'Нет, шаблон не продаётся как файл. Я адаптирую его под конкретного клиента и потом передаю готовый сайт с доступами. Так гарантирую, что всё корректно настроено, развёрнуто на сервере и работает.',
-      },
-      {
-        q: 'Подойдёт ли шаблон не юридической компании?',
-        a: 'Структура и компоненты универсальные, но дизайн заточен под юридическую эстетику: солидность, тёмная тема, золотые акценты. Для финансовых консультантов, корпоративных аудиторов или нотариусов тоже подходит. Для светлых ниш вроде образования или красоты лучше делать другой шаблон.',
-      },
-      {
-        q: 'Что с SEO?',
-        a: 'Шаблон использует статическую генерацию страниц (SSG), что даёт хорошие позиции в поисковой выдаче. Базовая SEO-оптимизация (метатеги, структура заголовков, sitemap) уже внутри. Продвижение и работа с контентом обсуждаются отдельно.',
-      },
-    ],
-  },
   'zotova-portfolio': {
     slug: 'zotova-portfolio',
     metaTitle: 'Портфолио бренд-менеджера: кейс на React + Vite',
@@ -954,74 +1016,6 @@ const ru: Record<string, ProjectDetail> = {
       { q: 'Почему Next.js, а не WordPress?', a: 'WordPress не справился бы с кастомными типами данных и встроенным плеером без боли и тяжёлых плагинов. Next.js дал полный контроль над данными и более быстрый, app-подобный опыт.' },
       { q: 'Как защищена админка?', a: 'Ролевая аутентификация: войти могут только приглашённые редакторы, с разделением прав на редакторов и админов.' },
       { q: 'Сколько стоит подобная платформа?', a: 'Похожая платформа на Next.js со своей админкой в 2026 году обходится от 200 до 400 тысяч рублей в зависимости от объёма функций.' },
-    ],
-  },
-  'medequip': {
-    slug: 'medequip',
-    metaTitle: 'Шаблон корпоративного B2B-сайта на Next.js: кейс МедЭквип',
-    metaDescription:
-      'Готовый шаблон корпоративного сайта поставщика на Next.js: каталог, сегментированные решения, форма запроса цены. Адаптирую под ваш бизнес от 70 тысяч рублей.',
-    keywords: 'шаблон корпоративного сайта, корпоративный сайт next.js, сайт поставщика оборудования, b2b сайт под ключ, шаблон сайта компании, адаптация шаблона сайта',
-    h1: 'Корпоративный сайт поставщика медоборудования: готовый шаблон',
-    tagline: 'B2B-шаблон на Next.js, который адаптирую под вашу компанию',
-    category: 'Корпоративный сайт + готовый шаблон',
-    year: '2025',
-    client: 'МедЭквип',
-    industry: 'Медицинское оборудование',
-    role: ['Архитектура', 'Frontend', 'Формы', 'Деплой', 'Шаблонизация'],
-    intro: [
-      'Корпоративный сайт для поставщика медицинского оборудования. Аудитория это закупщики клиник и менеджеры медицинских учреждений, поэтому сайт должен был быстро доносить экспертизу, ассортимент и сертификации.',
-      'Важный момент: этот сайт также служит готовым шаблоном, который я адаптирую под другие B2B-компании в смежных нишах. Если у вас бизнес со схожей структурой (поставки оборудования, сложные продукты, аудитория закупщиков), вы получаете готовый каркас и платите только за кастомизацию.',
-    ],
-    sections: [
-      {
-        heading: 'Что нужно было сделать',
-        paragraphs: [
-          'Сайт, на котором закупщик за минуту находит товар или решение для своего сегмента. Каталог с фильтрами, отдельные страницы решений по сегментам (клиники, лаборатории, больницы), форма запроса цены, которая не отпугивает.',
-          'Дополнительно: понятная навигация для людей разной технической подкованности и форма обратной связи, которая попадает прямо в CRM клиента, а не теряется в почте.',
-        ],
-      },
-      {
-        heading: 'Что было реализовано',
-        paragraphs: [
-          'Next.js корпоративный сайт с каталогом продукции, сегментированными лендингами и конверсионными формами. Архитектура изначально проектировалась так, чтобы её можно было переиспользовать для других B2B-поставщиков.',
-        ],
-        list: [
-          'Каталог продукции с фильтрами',
-          'Страницы решений по сегментам клиентов',
-          'Форма запроса цены с маршрутизацией заявок',
-          'Быстрая загрузка и SEO-готовность',
-          'Адаптивная вёрстка под все устройства',
-          'Интеграция с CRM и почтой клиента',
-        ],
-      },
-      {
-        heading: 'Этот сайт можно использовать как шаблон',
-        paragraphs: [
-          'Если у вас похожий B2B-бизнес и нужен сайт быстро, имеет смысл адаптировать готовый шаблон, а не делать всё с нуля. Меняем визуал под ваш бренд, переписываем контент, подключаем ваши интеграции и платёжные системы. Архитектура и логика уже отлажены на боевом проекте.',
-          'Адаптация шаблона выходит в полтора-два раза дешевле и быстрее, чем разработка с нуля. Получаете уровень решения как у крупных компаний, но за бюджет малого бизнеса.',
-        ],
-        list: [
-          'Адаптация шаблона: от 70 тысяч рублей',
-          'Срок запуска: 2-3 недели вместо 6-8',
-          'Готовая архитектура с продуманной структурой URL и SEO',
-          'Кастомизация под ваш бренд, продуктовую линейку и сегменты клиентов',
-          'Подключение вашей CRM, аналитики и платежей',
-        ],
-      },
-      {
-        heading: 'Стек и почему такой',
-        paragraphs: [
-          'Next.js + TypeScript + Tailwind + Node.js. Серверный рендеринг даёт хорошую индексацию в Яндексе и Google. Tailwind ускоряет работу с дизайном на этапе кастомизации шаблона. Node.js на бэке для форм и интеграций с CRM.',
-        ],
-      },
-    ],
-    faq: [
-      { q: 'Подойдёт ли этот шаблон моему бизнесу?', a: 'Шаблон рассчитан на B2B-поставщиков и компании со сложными продуктами: оборудование, услуги по сегментам, корпоративные решения. Если у вас похожая структура (каталог + сегменты клиентов + форма запроса цены), шаблон подойдёт. Если бизнес сильно отличается, сделаем с нуля.' },
-      { q: 'Сколько стоит адаптация шаблона?', a: 'От 70 тысяч рублей в зависимости от объёма правок. В стоимость входит: визуальная адаптация под ваш бренд, контент, подключение CRM и аналитики, размещение на вашем домене. Точную цену скажу после короткого обсуждения задачи.' },
-      { q: 'Можно ли использовать как шаблон без меня?', a: 'Нет, шаблон не продаётся отдельно. Я адаптирую его под конкретный бизнес сам и потом передаю клиенту работающий сайт. Так гарантирую, что всё корректно настроено и работает.' },
-      { q: 'Как форма заявки подключена?', a: 'Формы напрямую попадают в CRM клиента или на почту, защищены reCAPTCHA от спама. При адаптации подключим к вашей системе.' },
-      { q: 'Сколько стоит такой сайт с нуля для сравнения?', a: 'С нуля корпоративный сайт на Next.js обойдётся в 120-220 тысяч рублей и займёт 6-8 недель. Адаптация шаблона дешевле и быстрее в 1.5-2 раза.' },
     ],
   },
   'ramki-magazine': {

@@ -1,11 +1,16 @@
-import { ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '@/contexts/AppContext'
 import { useReveal } from '@/hooks/useReveal'
 import { goal } from '@/lib/metrika'
 
-function ImageCarousel({ images, offset = 0, alt = '' }: { images: string[], offset?: number, alt?: string }) {
+function ImageCarousel({ images, offset = 0, alt, imageAlts }: {
+  images: string[]
+  offset?: number
+  alt: string
+  imageAlts?: string[]
+}) {
   const [current, setCurrent] = useState(0)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -33,12 +38,12 @@ function ImageCarousel({ images, offset = 0, alt = '' }: { images: string[], off
           <img
             key={i}
             src={src}
-            alt={`${alt} - скриншот ${i + 1}`}
+            alt={imageAlts?.[i] ?? alt}
             loading="lazy"
             decoding="async"
             draggable={false}
             style={{ width: `${100 / images.length}%` }}
-            className="h-full object-cover object-top shrink-0"
+            className={imageAlts ? 'h-full object-contain shrink-0' : 'h-full object-cover object-top shrink-0'}
           />
         ))}
       </div>
@@ -57,7 +62,7 @@ function ImageCarousel({ images, offset = 0, alt = '' }: { images: string[], off
 }
 
 export function Projects() {
-  const { t } = useApp()
+  const { t, lang } = useApp()
   const { projects } = t
   const { ref: sectionRef } = useReveal()
   const { ref: gridRef }    = useReveal()
@@ -74,11 +79,9 @@ export function Projects() {
 
         <div ref={gridRef} data-stagger className="max-w-5xl grid md:grid-cols-2 gap-6">
           {projects.items.map((project, idx) => (
-            <Link
-              key={project.number}
-              to={`/projects/${(project as any).slug}`}
-              onClick={() => goal('project_card_click', { slug: (project as any).slug })}
-              className="group block border-2 border-border shadow-[4px_4px_0px_0px_var(--border)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_var(--border)] transition-all duration-150"
+            <article
+              key={project.slug}
+              className="group relative block border-2 border-border shadow-[4px_4px_0px_0px_var(--border)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_var(--border)] transition-all duration-150"
             >
               {/* Browser chrome + screen */}
               <div className="relative border-b-2 border-border overflow-hidden" style={{ aspectRatio: '16/9' }}>
@@ -90,45 +93,19 @@ export function Projects() {
                   <div className="w-2.5 h-2.5 border-2 border-border" />
                   <div className="ml-3 flex-1 h-3.5 border border-border bg-muted rounded-none px-2 flex items-center">
                     <span className="font-head text-[8px] text-muted-foreground tracking-wide truncate opacity-60">
-                      {project.live !== '#' ? project.live : 'localhost:3000'}
+                      {project.live !== '#' ? project.live : lang === 'ru' ? 'Закрытый проект' : 'Private project'}
                     </span>
                   </div>
                 </div>
 
                 {/* Screen */}
                 <div className="absolute inset-0 top-7 bg-muted overflow-hidden">
-                  {(project as any).images?.length ? (
-                    <ImageCarousel images={(project as any).images} offset={idx * 1100} alt={project.title} />
-                  ) : (project as any).image ? (
-                    <img
-                      src={(project as any).image}
-                      alt={`${project.title} - скриншот проекта`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
-                    <>
-                      {/* Grid pattern */}
-                      <div
-                        className="absolute inset-0 opacity-[0.07]"
-                        style={{
-                          backgroundImage:
-                            'linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px)',
-                          backgroundSize: '28px 28px',
-                        }}
-                      />
-                      {/* Project number - huge watermark */}
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-head font-black leading-none select-none text-foreground opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-300"
-                          style={{ fontSize: 'clamp(5rem, 14vw, 9rem)' }}>
-                          {project.number}
-                        </span>
-                      </div>
-                      {/* Accent stripe on hover */}
-                      <div className="absolute bottom-0 left-0 right-0 h-1 bg-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                    </>
-                  )}
+                  <ImageCarousel
+                    images={project.images}
+                    offset={idx * 1100}
+                    alt={project.title}
+                    imageAlts={'imageAlts' in project ? project.imageAlts : undefined}
+                  />
                 </div>
 
                 {/* Number badge */}
@@ -136,19 +113,20 @@ export function Projects() {
                   {project.number}
                 </div>
 
-                {/* Template badge */}
-                {(project as any).template && (
-                  <div className="absolute top-10 left-3 z-10 inline-flex items-center gap-1 bg-accent text-background font-head text-[9px] font-black tracking-widest uppercase px-2 py-1 border-2 border-border shadow-[2px_2px_0px_0px_var(--border)]">
-                    <Sparkles size={10} />
-                    {(projects as any).templateBadge}
-                  </div>
-                )}
               </div>
 
               {/* Info */}
               <div className="p-5 space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-head text-lg font-black leading-tight">{project.title}</h3>
+                  <h3 className="font-head text-lg font-black leading-tight">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      onClick={() => goal('project_card_click', { slug: project.slug })}
+                      className="after:absolute after:inset-0 after:z-20"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
                   <div className="flex gap-1.5 shrink-0">
                     {project.live !== '#' ? (
                       <a
@@ -156,11 +134,10 @@ export function Projects() {
                         title="Live"
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          goal('project_live_click', { slug: (project as any).slug, source: 'card' })
+                        onClick={() => {
+                          goal('project_live_click', { slug: project.slug, source: 'card' })
                         }}
-                        className="p-1.5 border-2 border-border shadow-[2px_2px_0px_0px_var(--border)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-muted-foreground hover:text-foreground"
+                        className="relative z-30 p-1.5 border-2 border-border shadow-[2px_2px_0px_0px_var(--border)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-muted-foreground hover:text-foreground"
                       >
                         <ArrowUpRight size={13} />
                       </a>
@@ -176,15 +153,6 @@ export function Projects() {
                   {project.description}
                 </p>
 
-                {(project as any).template && (
-                  <div className="flex items-start gap-2 border-2 border-accent bg-accent/10 px-3 py-2">
-                    <Sparkles size={14} className="text-accent shrink-0 mt-0.5" />
-                    <p className="font-sans text-xs text-foreground leading-relaxed">
-                      {(projects as any).templateNote}
-                    </p>
-                  </div>
-                )}
-
                 <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border">
                   {project.stack.map((tech) => (
                     <span
@@ -196,7 +164,7 @@ export function Projects() {
                   ))}
                 </div>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
 
