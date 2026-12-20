@@ -8,9 +8,10 @@ import { useSeo } from '@/hooks/useSeo'
 import { getPosts, SITE_URL } from '@/blog'
 
 export function BlogIndex() {
-  const { t, lang } = useApp()
+  const { t, lang, year } = useApp()
   const { blog } = t
   const posts = getPosts(lang)
+  const description = blog.indexSubheading(year)
 
   useEffect(() => { window.scrollTo({ top: 0 }) }, [])
 
@@ -19,7 +20,7 @@ export function BlogIndex() {
 
   useSeo({
     title,
-    description: blog.indexSubheading,
+    description,
     canonical,
     keywords: lang === 'ru'
       ? 'блог о разработке, статьи про сайты, цены на сайты, веб-разработка статьи'
@@ -64,7 +65,7 @@ export function BlogIndex() {
               {blog.heading}
             </h1>
             <p className="font-sans text-muted-foreground text-sm md:text-base leading-relaxed">
-              {blog.indexSubheading}
+              {description}
             </p>
           </header>
 

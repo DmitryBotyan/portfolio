@@ -20,7 +20,7 @@ export interface ServiceFaq {
 export interface ServiceDetail {
   slug: string
   // SEO
-  metaTitle: string
+  metaTitle: (year: number) => string
   metaDescription: string
   keywords: string
   // Hero
@@ -44,7 +44,7 @@ const ru: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'telegram-bots': {
     slug: 'telegram-bots',
-    metaTitle: 'Разработка Telegram-ботов под ключ от 15 000 ₽ в 2026',
+    metaTitle: year => `Разработка Telegram-ботов под ключ от 15 000 ₽ в ${year}`,
     metaDescription:
       'Разработка Telegram-ботов любой сложности: приём заявок, магазин с оплатой, бот с админкой и интеграциями. От 15 000 ₽, договор, гарантия. Запуск за 1-4 недели.',
     keywords:
@@ -185,7 +185,7 @@ const ru: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'sajt-pod-klyuch': {
     slug: 'sajt-pod-klyuch',
-    metaTitle: 'Сайт под ключ от 35 000 ₽ в 2026: разработка с гарантией',
+    metaTitle: year => `Сайт под ключ от 35 000 ₽ в ${year}: разработка с гарантией`,
     metaDescription:
       'Разработка сайта под ключ: лендинг, корпоративный сайт, интернет-магазин. От 35 000 ₽, договор, гарантия 6 месяцев. SEO и адаптив в комплекте.',
     keywords:
@@ -324,7 +324,7 @@ const ru: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'korporativnyj-sajt': {
     slug: 'korporativnyj-sajt',
-    metaTitle: 'Корпоративный сайт под ключ от 80 000 ₽: разработка в 2026',
+    metaTitle: year => `Корпоративный сайт под ключ от 80 000 ₽: разработка в ${year}`,
     metaDescription:
       'Разработка корпоративного сайта: каталог продукции, страницы услуг, интеграция с CRM, SEO-структура. От 80 000 ₽, договор, гарантия. Готовые шаблоны для B2B.',
     keywords:
@@ -465,7 +465,7 @@ const ru: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'internet-magazin': {
     slug: 'internet-magazin',
-    metaTitle: 'Разработка интернет-магазина под ключ от 70 000 ₽ в 2026',
+    metaTitle: year => `Разработка интернет-магазина под ключ от 70 000 ₽ в ${year}`,
     metaDescription:
       'Разработка интернет-магазина на Next.js или WordPress с WooCommerce. Каталог, корзина, оплата, доставка, интеграция с 1С и маркетплейсами. От 70 000 ₽.',
     keywords:
@@ -607,7 +607,7 @@ const ru: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'landing': {
     slug: 'landing',
-    metaTitle: 'Разработка лендинга под ключ от 45 000 ₽ в 2026',
+    metaTitle: year => `Разработка лендинга под ключ от 45 000 ₽ в ${year}`,
     metaDescription:
       'Разработка продающего лендинга с уникальным дизайном, анимациями и формами. Под рекламный трафик и SEO. От 45 000 ₽, запуск за 1-2 недели, гарантия.',
     keywords:
@@ -747,7 +747,7 @@ const ru: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'sajt-na-tilde': {
     slug: 'sajt-na-tilde',
-    metaTitle: 'Сайт на Tilda с кастомным кодом от 35 000 ₽ в 2026',
+    metaTitle: year => `Сайт на Tilda с кастомным кодом от 35 000 ₽ в ${year}`,
     metaDescription:
       'Разработка сайта на Tilda с уникальным дизайном и кастомными блоками на коде. Не как у всех. Интеграция с CRM, оплатой, расширенный SEO. От 35 000 ₽.',
     keywords:
@@ -892,7 +892,7 @@ const en: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'telegram-bots': {
     slug: 'telegram-bots',
-    metaTitle: 'Telegram Bot Development from ₽15,000 in 2026',
+    metaTitle: year => `Telegram Bot Development from ₽15,000 in ${year}`,
     metaDescription:
       'Custom Telegram bots of any complexity: lead capture, shop with payments, bots with admin panel and integrations. From ₽15,000, contract, warranty. Launch in 1-4 weeks.',
     keywords:
@@ -1033,7 +1033,7 @@ const en: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'sajt-pod-klyuch': {
     slug: 'sajt-pod-klyuch',
-    metaTitle: 'Turnkey Website Development from ₽35,000 in 2026',
+    metaTitle: year => `Turnkey Website Development from ₽35,000 in ${year}`,
     metaDescription:
       'Full-cycle website development: landing page, corporate site, online store. From ₽35,000, contract, 6-month warranty. SEO and mobile-ready included.',
     keywords:
@@ -1172,7 +1172,7 @@ const en: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'korporativnyj-sajt': {
     slug: 'korporativnyj-sajt',
-    metaTitle: 'Corporate Website Development from ₽80,000 in 2026',
+    metaTitle: year => `Corporate Website Development from ₽80,000 in ${year}`,
     metaDescription:
       'Corporate website development: product catalogue, service pages, CRM integration, SEO structure. From ₽80,000, contract, warranty. Ready templates for B2B.',
     keywords:
@@ -1313,7 +1313,7 @@ const en: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'internet-magazin': {
     slug: 'internet-magazin',
-    metaTitle: 'Online Store Development from ₽70,000 in 2026',
+    metaTitle: year => `Online Store Development from ₽70,000 in ${year}`,
     metaDescription:
       'Online store development on Next.js or WordPress with WooCommerce. Catalogue, cart, payments, shipping, 1C and marketplace integration. From ₽70,000.',
     keywords:
@@ -1455,7 +1455,7 @@ const en: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'landing': {
     slug: 'landing',
-    metaTitle: 'Landing Page Development from ₽45,000 in 2026',
+    metaTitle: year => `Landing Page Development from ₽45,000 in ${year}`,
     metaDescription:
       'High-converting landing page development with unique design, animations, and forms. Built for ad traffic and SEO. From ₽45,000, launch in 1-2 weeks, warranty.',
     keywords:
@@ -1595,7 +1595,7 @@ const en: Record<string, ServiceDetail> = {
   // ──────────────────────────────────────────────
   'sajt-na-tilde': {
     slug: 'sajt-na-tilde',
-    metaTitle: 'Website on Tilda with Custom Code from ₽35,000 in 2026',
+    metaTitle: year => `Website on Tilda with Custom Code from ₽35,000 in ${year}`,
     metaDescription:
       'Tilda website development with unique design and custom code blocks. Not like everyone else. CRM, payment, and advanced SEO integration. From ₽35,000.',
     keywords:

@@ -386,7 +386,7 @@ export const content = {
     },
     services: {
       heading: 'Услуги и цены',
-      subheading: 'Прозрачные тарифы на разработку сайтов, ботов и интеграций. Цены - на 2026 год.',
+      subheading: (year: number) => `Прозрачные тарифы на разработку сайтов, ботов и интеграций. Цены на ${year} год.`,
       popularBadge: 'Популярный',
       currency: '₽',
       thousand: 'тыс.',
@@ -505,7 +505,7 @@ export const content = {
       ctaCalc: 'Рассчитать стоимость',
       ctaContact: 'Связаться',
       indexTitle: 'Блог о разработке сайтов и ботов',
-      indexSubheading: 'Статьи о ценах, технологиях и продвижении сайтов в 2026 году. Опыт из реальных проектов: лендинги, магазины, Telegram-боты, интеграции, SEO и Core Web Vitals.',
+      indexSubheading: (year: number) => `Статьи о ценах, технологиях и продвижении сайтов в ${year} году. Опыт из реальных проектов: лендинги, магазины, Telegram-боты, интеграции, SEO и Core Web Vitals.`,
       minRead: 'мин чтения',
     },
     cookies: {
@@ -802,7 +802,7 @@ export const content = {
     },
     services: {
       heading: 'Services & Pricing',
-      subheading: 'Transparent rates for websites, bots and integrations. 2026 market prices.',
+      subheading: (year: number) => `Transparent rates for websites, bots and integrations. ${year} market prices.`,
       popularBadge: 'Popular',
       currency: '$',
       thousand: '',
@@ -921,7 +921,7 @@ export const content = {
       ctaCalc: 'Estimate cost',
       ctaContact: 'Get in touch',
       indexTitle: 'Blog on website and bot development',
-      indexSubheading: 'Articles on pricing, tech and website promotion. Lessons from real projects.',
+      indexSubheading: (year: number) => `Articles on pricing, tech and website promotion in ${year}. Lessons from real projects.`,
       minRead: 'min read',
     },
     cookies: {

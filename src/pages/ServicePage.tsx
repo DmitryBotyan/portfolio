@@ -25,7 +25,7 @@ export function ServicePage() {
 }
 
 function ServiceView({ service }: { service: ServiceDetail }) {
-  const { t, lang } = useApp()
+  const { t, lang, year } = useApp()
   const ru = lang === 'ru'
   const canonical = `${SITE_URL}/services/${service.slug}`
   const authorName = ru ? 'Дмитрий Ботян' : 'Dmitry Botyan'
@@ -41,7 +41,7 @@ function ServiceView({ service }: { service: ServiceDetail }) {
         cta1: 'Рассчитать стоимость',
         cta2: 'Написать в Telegram',
         pricingTitle: 'Цены и тарифы',
-        pricingNote: 'Цены на 2026 год. Точную стоимость скажу после короткого обсуждения вашей задачи.',
+        pricingNote: `Цены на ${year} год. Точную стоимость скажу после короткого обсуждения вашей задачи.`,
         popular: 'Популярный',
         from: 'от',
         unit: 'тыс. ₽',
@@ -63,7 +63,7 @@ function ServiceView({ service }: { service: ServiceDetail }) {
         cta1: 'Estimate cost',
         cta2: 'Message on Telegram',
         pricingTitle: 'Pricing',
-        pricingNote: 'Prices for 2026. Exact cost discussed after a brief.',
+        pricingNote: `Prices for ${year}. Exact cost discussed after a brief.`,
         popular: 'Popular',
         from: 'from',
         unit: '$',
@@ -83,16 +83,16 @@ function ServiceView({ service }: { service: ServiceDetail }) {
     .map((slug) => ({
       slug,
       detail: getProjectDetail(lang, slug),
-      project: t.projects.items.find((p: any) => p.slug === slug),
+      project: t.projects.items.find((p) => p.slug === slug),
     }))
     .filter((x) => x.detail && x.project) as Array<{
       slug: string
       detail: NonNullable<ReturnType<typeof getProjectDetail>>
-      project: any
+      project: (typeof t.projects.items)[number]
     }>
 
   useSeo({
-    title: `${service.metaTitle} | ${authorName}`,
+    title: `${service.metaTitle(year)} | ${authorName}`,
     description: service.metaDescription,
     canonical,
     keywords: service.keywords,

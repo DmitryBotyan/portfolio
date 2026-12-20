@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Refresh prerendered HTML at 00:05 Moscow time on 1 January.
+    - cron: '5 21 31 12 *'
 
 concurrency:
   group: deploy-vps
@@ -41,14 +44,19 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p "$DEPLOY_PORT" "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-      - name: Deploy static + API
+      - name: Deploy static files
         run: |
           rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT" \
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:/var/www/botyan/dist/"
+
+      - name: Deploy API
+        if: github.event_name != 'schedule'
+        run: |
           rsync -az -e "ssh -i ~/.ssh/deploy_key -p $DEPLOY_PORT" \
             server/contact-server.mjs "$DEPLOY_USER@$DEPLOY_HOST:/opt/botyan-api/"
 
       - name: Sync runtime secrets to server
+        if: github.event_name != 'schedule'
         env:
           RECAPTCHA_SECRET: ${{ secrets.RECAPTCHA_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -60,6 +68,7 @@ jobs:
               'cat > /etc/botyan/contact.env && chmod 600 /etc/botyan/contact.env'
 
       - name: Restart API
+        if: github.event_name != 'schedule'
         run: |
           ssh -i ~/.ssh/deploy_key -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
             'sudo systemctl restart botyan-api'

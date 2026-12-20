@@ -9,12 +9,14 @@ import { fileURLToPath } from 'node:url'
 import { render } from '../dist-ssr/render.js'
 import { blogPosts, getPosts, SITE_URL } from '../src/blog'
 import { projectsDetails } from '../src/projects'
+import { siteYear } from '../src/lib/siteYear'
 import { content } from '../src/content'
 import { getAllServices } from '../src/services-data'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
 const DIST = join(ROOT, 'dist')
+const year = siteYear()
 const TEMPLATE = readFileSync(join(DIST, 'index.html'), 'utf8')
 
 function escAttr(s: string) {
@@ -123,7 +125,7 @@ function withContent(html: string, path: string) {
   if (!html.includes(placeholder)) throw new Error('Missing root element in index.html')
   const body = render(path)
   if (body.match(/<h1[ >]/g)?.length !== 1) throw new Error(`Expected one h1 on ${path}`)
-  return html.replace(placeholder, () => `<div id="root" data-route="${escAttr(path)}">${body}</div>`)
+  return html.replace(placeholder, () => `<div id="root" data-year="${year}" data-route="${escAttr(path)}">${body}</div>`)
 }
 
 function writeRoute(routePath: string, html: string) {
@@ -159,7 +161,7 @@ let count = 0
 {
   const posts = getPosts('ru')
   const title = `${content.ru.blog.indexTitle} | Дмитрий Ботян`
-  const description = content.ru.blog.indexSubheading
+  const description = content.ru.blog.indexSubheading(year)
   const canonical = `${SITE_URL}/blog`
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -314,7 +316,7 @@ for (const item of projectItems) {
 // ── /services/<slug> ─────────────────────────────
 for (const svc of getAllServices()) {
   const canonical = `${SITE_URL}/services/${svc.slug}`
-  const title = `${svc.metaTitle} | Дмитрий Ботян`
+  const title = `${svc.metaTitle(year)} | Дмитрий Ботян`
   const jsonLd = [
     {
       '@context': 'https://schema.org',

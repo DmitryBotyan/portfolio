@@ -5,10 +5,9 @@ import { useLegal } from '@/components/Legal'
 import type { LegalKind } from '@/legal'
 
 export function Footer() {
-  const { t } = useApp()
+  const { t, year } = useApp()
   const { footer } = t
   const { openLegal } = useLegal()
-  const year = new Date().getFullYear()
   const legalKinds: LegalKind[] = ['privacy', 'terms', 'consent']
 
   return (

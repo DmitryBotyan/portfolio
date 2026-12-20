@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 import type { Lang, Content } from '@/content'
 
 interface AppContextValue {
+  year: number
   lang: Lang
   t: Content
   theme: 'light' | 'dark'

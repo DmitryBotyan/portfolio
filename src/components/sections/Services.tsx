@@ -12,7 +12,7 @@ function scrollTo(id: string) {
 }
 
 export function Services() {
-  const { t, lang } = useApp()
+  const { t, lang, year } = useApp()
   const { services } = t
   const { ref: sectionRef } = useReveal()
   const { ref: tiersRef }   = useReveal()
@@ -30,7 +30,7 @@ export function Services() {
             {services.heading}
           </h2>
           <p className="font-sans text-muted-foreground max-w-2xl text-sm md:text-base leading-relaxed">
-            {services.subheading}
+            {services.subheading(year)}
           </p>
         </div>
 
