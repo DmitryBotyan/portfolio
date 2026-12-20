@@ -86,13 +86,13 @@ export function About() {
           <div className="flex items-start md:justify-end">
             <div className="border-2 border-border shadow-[4px_4px_0px_0px_var(--border)] overflow-hidden w-full max-w-sm bg-muted">
               <img
-                src="/photo.jpg"
+                src="/dmitry-botyan.webp"
                 alt={`${t.hero.name.first} ${t.hero.name.last} - ${t.footer.role}`}
-                width={768}
-                height={1152}
+                width={1254}
+                height={1254}
                 loading="lazy"
                 decoding="async"
-                className="block w-full h-auto"
+                className="block w-full aspect-[2/3] object-cover"
                 onError={(e) => {
                   const el = e.currentTarget
                   const parent = el.parentElement!

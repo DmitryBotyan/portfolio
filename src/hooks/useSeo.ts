@@ -54,7 +54,7 @@ export function useSeo({ title, description, image, canonical, keywords, ogType 
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title)
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
 
-    const cover = image ?? new URL('/og-image.png', location.origin).href
+    const cover = image ?? new URL('/og-image.png?v=2', location.origin).href
     upsertMeta('meta[property="og:image"]', 'property', 'og:image', cover)
     upsertMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', title)
     upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', cover)
